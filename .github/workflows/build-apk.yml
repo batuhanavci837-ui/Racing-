@@ -52,6 +52,7 @@ jobs:
           mkdir -p rain_racer_3d/android/build
           unzip -q /tmp/godot-templates/templates/android_source.zip -d rain_racer_3d/android/build
           sed -i 's/renderer\/rendering_method="mobile"/renderer\/rendering_method="gl_compatibility"/' rain_racer_3d/project.godot
+          sed -i '/renderer\/rendering_method="gl_compatibility"/a textures/vram_compression/import_etc2_astc=true' rain_racer_3d/project.godot
           keytool -genkeypair -v \
             -keystore "$HOME/.android/debug.keystore" \
             -storepass android \
@@ -124,6 +125,9 @@ jobs:
           ../Godot_v4.3-stable_linux.x86_64 --headless --editor --quit
           ../Godot_v4.3-stable_linux.x86_64 --headless --export-debug "Android" build/rain-racer.apk
           test -s build/rain-racer.apk
+          unzip -tq build/rain-racer.apk
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --verbose build/rain-racer.apk
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt" dump badging build/rain-racer.apk | grep -F "package: name='com.rainracer.game'"
 
       - uses: actions/upload-artifact@v4
         with:
