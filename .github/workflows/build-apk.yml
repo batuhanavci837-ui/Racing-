@@ -49,6 +49,8 @@ jobs:
           rm -rf rain_racer_3d
           unzip -q rain_racer_3d_prototype_v3.zip
           mkdir -p "$HOME/.android" rain_racer_3d/build
+          mkdir -p rain_racer_3d/android/build
+          unzip -q /tmp/godot-templates/templates/android_source.zip -d rain_racer_3d/android/build
           sed -i 's/renderer\/rendering_method="mobile"/renderer\/rendering_method="gl_compatibility"/' rain_racer_3d/project.godot
           keytool -genkeypair -v \
             -keystore "$HOME/.android/debug.keystore" \
@@ -75,10 +77,10 @@ jobs:
 
           [preset.0.options]
 
-          gradle_build/use_gradle_build=false
+          gradle_build/use_gradle_build=true
           gradle_build/export_format=0
-          gradle_build/min_sdk=""
-          gradle_build/target_sdk=""
+          gradle_build/min_sdk="24"
+          gradle_build/target_sdk="35"
           architectures/armeabi_v7a=true
           architectures/arm64_v8a=true
           architectures/x86=false
