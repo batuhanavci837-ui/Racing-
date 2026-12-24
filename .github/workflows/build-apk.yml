@@ -25,8 +25,8 @@ jobs:
         run: |
           sdkmanager --install \
             "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
+            "platforms;android-34" \
+            "build-tools;34.0.0"
 
       - name: Install Godot and export templates
         run: |
@@ -80,7 +80,7 @@ jobs:
           gradle_build/use_gradle_build=true
           gradle_build/export_format=0
           gradle_build/min_sdk="24"
-          gradle_build/target_sdk="35"
+          gradle_build/target_sdk="34"
           architectures/armeabi_v7a=true
           architectures/arm64_v8a=true
           architectures/x86=false
