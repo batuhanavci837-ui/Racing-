@@ -88,10 +88,10 @@ jobs:
 
           [preset.0.options]
 
-          gradle_build/use_gradle_build=true
+          gradle_build/use_gradle_build=false
           gradle_build/export_format=0
-          gradle_build/min_sdk="24"
-          gradle_build/target_sdk="34"
+          gradle_build/min_sdk=""
+          gradle_build/target_sdk=""
           architectures/armeabi_v7a=true
           architectures/arm64_v8a=true
           architectures/x86=false
