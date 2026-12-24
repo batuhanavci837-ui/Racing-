@@ -104,7 +104,7 @@ jobs:
           keystore/release_password=""
           package/unique_name="com.rainracer.game"
           package/name="Rain Racer 3D"
-          package/signed=true
+          package/signed=false
           package/class_name="GodotApp"
           package/retain_data_on_uninstall=false
           package/exclude_from_recents=false
@@ -122,7 +122,7 @@ jobs:
         run: |
           cd rain_racer_3d
           ../Godot_v4.3-stable_linux.x86_64 --headless --editor --quit
-          ../Godot_v4.3-stable_linux.x86_64 --headless --export-release "Android" build/rain-racer.apk
+          ../Godot_v4.3-stable_linux.x86_64 --headless --export-debug "Android" build/rain-racer.apk
           test -s build/rain-racer.apk
 
       - uses: actions/upload-artifact@v4
